@@ -1,11 +1,20 @@
 import {pythonFiles,resolveModule} from './source';
-let compiler:Promise<typeof import('esbuild-wasm')> | undefined;
-export async function transpile(source:string) {
-  compiler ??= import('esbuild-wasm').then(async esbuild => {
+type BrowserCompiler = typeof import('esbuild-wasm/esm/browser.js');
+let compiler:Promise<BrowserCompiler> | undefined;
+
+function loadCompiler() {
+  if (typeof window === 'undefined') throw new Error('The execution compiler requires a browser.');
+  const url = '/execution-runtime/esbuild-browser.js';
+  // The browser loads the prepared module directly. Keep it out of Next.js's SSR graph.
+  compiler ??= (import(/* turbopackIgnore: true */ /* webpackIgnore: true */ url) as Promise<BrowserCompiler>).then(async esbuild => {
     await esbuild.initialize({wasmURL:'/execution-runtime/esbuild.wasm'});
     return esbuild;
   }).catch(error=>{compiler=undefined;throw error;});
-  const esbuild = await compiler;
+  return compiler;
+}
+
+export async function transpile(source:string) {
+  const esbuild = await loadCompiler();
   const result = await esbuild.transform(source,{loader:'ts',target:'es2022', sourcefile:'current.ts'});
   return result.code;
 }
@@ -25,11 +34,7 @@ export function loadPythonAssets() {
 }
 
 export async function bundleProgram(entry:string,files:Record<string,string>){
-  compiler ??= import('esbuild-wasm').then(async esbuild=>{
-    await esbuild.initialize({wasmURL:'/execution-runtime/esbuild.wasm'});
-    return esbuild;
-  }).catch(error=>{compiler=undefined;throw error;});
-  const esbuild=await compiler;
+  const esbuild=await loadCompiler();
   const result=await esbuild.build({entryPoints:['codesync-entry'],bundle:true,write:false,format:'esm',target:'es2022',
     logLevel:'silent',sourcemap:'inline',plugins:[{name:'isolated-project',setup(build){
       build.onResolve({filter:/.*/},args=>{

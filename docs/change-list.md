@@ -694,3 +694,18 @@ None.
 ### Deleted (0)
 
 None. The existing product URLs redirect to guide anchors.
+
+## Vercel production build hotfix
+
+### Modified (4)
+
+- apps/web/lib/execution/assets.ts
+- scripts/prepare-execution.mjs
+- tests/e2e/execution.spec.ts
+- docs/change-list.md
+
+No files were added or deleted. The Vercel root stays `apps/web` with install command
+`cd ../.. && npm ci` and build command `npm run build`. Prebuild copies the browser
+ES module and matching WASM from the lockfile-pinned `esbuild-wasm` package. The
+browser fetches these assets on the first compile or bundle request. Turbopack
+does not resolve the package's Node entry for Client Component SSR.

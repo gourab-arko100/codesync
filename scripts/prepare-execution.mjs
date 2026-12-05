@@ -7,8 +7,12 @@ const esbuild = dirname(resolve('esbuild-wasm/package.json'));
 const sqlite = dirname(resolve('sql.js'));
 const pyodide = dirname(resolve('pyodide'));
 await mkdir(destination,{recursive:true});
-await Promise.all([
+const assets = [
   ['esbuild.wasm',esbuild],
   ['sql-wasm.js',sqlite],['sql-wasm.wasm',sqlite],
   ...['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'].map(name=>[name,pyodide]),
-].map(([name,from])=>copyFile(join(from,name),new URL(name,destination))));
+];
+await Promise.all([
+  copyFile(resolve('esbuild-wasm/esm/browser.min.js'),new URL('esbuild-browser.js',destination)),
+  ...assets.map(([name,from])=>copyFile(join(from,name),new URL(name,destination))),
+]);

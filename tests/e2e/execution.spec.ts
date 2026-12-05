@@ -5,11 +5,7 @@ import ts from 'typescript';
 async function harness(page:Page) {
   await page.route('**/__runtime/**',async route=>{
     const name = new URL(route.request().url()).pathname.split('/').at(-1);
-    if (name === 'esbuild') {
-      return route.fulfill({contentType:'text/javascript',body:await readFile('node_modules/esbuild-wasm/esm/browser.js','utf8')});
-    }
     if (name === 'index') return route.fulfill({contentType:'text/html', body:`<div id="host"></div><pre id="log"></pre><div id="result"></div><pre id="sql"></pre><div id="truncated"></div>
-      <script type="importmap">{"imports":{"esbuild-wasm":"/__runtime/esbuild"}}</script>
       <script type="module">
       import {mountSandbox} from './frame';
       import {bundleProgram,loadSqliteAssets,transpile,loadPythonAssets} from './assets';
@@ -66,12 +62,19 @@ test('JavaScript output, async operations, syntax errors and clean reruns',async
 });
 
 test('TypeScript compiles and reports syntax errors',async ({page})=>{
+  const compilerRequests:string[] = [];
+  page.on('request',request=>{
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/execution-runtime/esbuild')) compilerRequests.push(path);
+  });
   await harness(page);
+  expect(compilerRequests).toEqual([]);
   await execute(page,'typescript','function greet(name: string): string {return "Hello, "+name+"!";} console.log(greet("CodeSync"));');
   await expect(page.locator('#log')).toContainText('Hello, CodeSync!');
   await execute(page,'typescript','let thing: = 5');
   await expect(page.locator('#result')).toHaveText('failed');
   await expect(page.locator('#log')).toContainText('current.ts:1:');
+  expect(compilerRequests).toEqual(['/execution-runtime/esbuild-browser.js','/execution-runtime/esbuild.wasm']);
 });
 
 test('Python prints, reads stdin and reports exceptions',async ({page})=>{
