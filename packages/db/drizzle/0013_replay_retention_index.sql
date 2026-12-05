@@ -1,0 +1,1 @@
+CREATE INDEX "replay_checkpoints_created_at_index" ON "replay_checkpoints" USING btree ("created_at");

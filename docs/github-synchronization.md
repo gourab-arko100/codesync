@@ -1,0 +1,7 @@
+# GitHub synchronization
+
+Linking records a base revision and never changes local or remote source. Push compares the provider branch to that base, verifies the prepared tree, sends a non-force ref update and reads the ref back. On an ambiguous response, it verifies the branch again and preserves the prepared object. A retry uses the same SHA. Branch protection and provider policy can reject updates. GitHub REST non-force updates do not provide exact compare-and-swap semantics against an external branch reset.
+
+Pull previews compare base, saved project and remote trees. Apply checks the preview identity again and refuses stale local or remote revisions. It checkpoints saved project content before writes. Replaced documents receive new IDs, so old Yjs frames cannot mutate the replacement. Existing-file replacement in projects with additional editors is blocked because a full all-client flush handshake is unavailable. Owners should save and close active editor tabs before a single-writer replacement. Local-only data is invisible to the server.
+
+Limits are 150 files, 3 MiB per entry and 12 MiB of selected source bytes, with bounded provider tree sizes, pagination and per-request deadlines. GitHub API calls can cost one read or write per object. There is no background sync, force push, remote branch deletion, or native Git working tree. Git LFS pointer files are blocked, and symbolic links and submodules are excluded on import and block strict linked synchronization.

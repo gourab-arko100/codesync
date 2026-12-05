@@ -1,0 +1,45 @@
+{
+  "name": "codesync",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @codesync/web",
+    "realtime": "npm run dev -w @codesync/realtime",
+    "build": "npm run build -w @codesync/web",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint apps packages tests",
+    "test": "vitest run --configLoader runner",
+    "test:e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "phase4b:preflight": "node scripts/phase-4b-preflight.cjs",
+    "platform:maintenance": "tsx scripts/platform-maintenance.ts"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@playwright/test": "^1.58",
+    "@types/node": "^22",
+    "@types/pg": "^8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/ws": "^8.18.2",
+    "dotenv": "^17",
+    "drizzle-kit": "^0.31",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "tsx": "^4",
+    "typescript": "~5.9.3",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "vite": "7.3.8",
+    "zod": "4.6.7",
+    "dompurify": "3.5.1"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

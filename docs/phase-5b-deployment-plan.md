@@ -1,0 +1,13 @@
+# Phase 5B deployment plan
+
+Phase 5A authorizes preparation only. Open a release only after the gates in [production readiness](production-readiness.md) are closed.
+
+1. Create disposable Clerk users, a separate Neon staging branch, a private test Blob store and a disposable GitHub repo. Capture browser states outside the checkout using the [Phase 4B staging steps](phase-4b-integration-plan.md). Run all signed-in tests, backup/recovery checks and WebSocket origin checks on that environment.
+2. Use Node 22.18 or newer on the Node 22 line. On Vercel set the project root to apps/web, enable workspace source access, run npm ci from the workspace root and use the workspace build command npm run build. On Render use the repository root, npm ci and npm run start -w @codesync/realtime. Keep one realtime instance. Inject settings from the separate [host variable matrix](deployment.md).
+3. Set the real WSS URL ending in /documents, use the exact HTTPS web origin for ALLOWED_ORIGINS, register Clerk production domains, and set /api/clerk, /api/github/callback and /api/github/webhook with separate correct credentials. Keep optional providers disabled until accepted. Keep production credentials in host settings.
+4. Back up the database, confirm the intended branch and use npm run db:migrate from the controlled migration runner. Phase 5A adds no database migration. Check /api/health and /health, then verify WSS and a disposable authenticated workflow. Roll back both code revisions together when schemas are compatible. For database recovery, verify the restored branch and artifact fingerprints before changing production connections.
+5. Verify platform size, time, quota and eligibility limits. Vercel Hobby is for personal, non-commercial use, and large requests can fail at the function boundary before reaching CodeSync. Render Free may sleep after 15 minutes without inbound traffic, and its local disk is ephemeral. Verify Neon pooling, Blob and Gemini limits before inviting users. No hosting tier or capacity is guaranteed. [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Vercel function limits](https://vercel.com/docs/functions/limitations) · [Render free tier](https://render.com/docs/free)
+
+The release candidate is restricted to isolated staging. Use the repository build and development commands so their version-checked Monaco sanitizer hooks run. No new environment key or migration is required.
+
+The maintained operator procedure is [deployment guide](deployment-guide.md). Evidence and pending checks are in the [hosted integration report](hosted-integration-results.md). No hosting action was performed.

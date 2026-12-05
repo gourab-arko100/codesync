@@ -1,0 +1,19 @@
+{
+  "name": "@codesync/realtime",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --experimental-transform-types src/server.ts",
+    "start": "node --experimental-transform-types src/server.ts"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3",
+    "@codesync/db": "*",
+    "@codesync/shared": "*",
+    "@hocuspocus/server": "^4",
+    "drizzle-orm": "^0.45",
+    "tsx": "^4",
+    "ws": "^8.23.1",
+    "yjs": "^13"
+  }
+}

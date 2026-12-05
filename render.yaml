@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: codesync-realtime
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    maxShutdownDelaySeconds: 30
+    startCommand: npm run start -w @codesync/realtime
+    healthCheckPath: /health
+    envVars:
+      - key: CODESYNC_STAGING_MODE
+        value: "true"
+      - key: CODESYNC_STAGING_USER_IDS
+        sync: false
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: DATABASE_URL
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

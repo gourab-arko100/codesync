@@ -1,0 +1,7 @@
+# Submission validation
+
+The validator checks source and snapshot scope, selected file availability, private binaries, required metadata and README options, empty selections, path safety, duplicate paths, size and suspected secrets. Absolute or traversal paths, unsafe Windows names and case-insensitive collisions are blocked. Common credential paths and generated directories are excluded. Environment examples are eligible and still pass content scanning. Placeholders are warnings. Binary contents and all possible secret formats are outside the heuristic scanner's coverage.
+
+Generation reacquires the project write lock and builds from server-saved paths and bytes. It compares the validated content identity before accepting generation. A changed live file, document, report, binary or academic profile can require revalidation. Snapshot files use retained snapshot contents. Optional documentation and supporting files use their current saved versions. Reports use retained datasets. Synchronize each collaborator's pending local edits before validating because the server cannot see local-only changes.
+
+The assembly limit is 24 MiB uncompressed and 3 MiB per selected entry, in addition to private Blob limits. Shared-host response limits can be lower than the builder limits. Keep Vercel one-time downloads under the deployment response ceiling or run the Node application behind a host that accepts the expected response size. Larger asynchronous jobs, streaming compression and malware scanning are open.

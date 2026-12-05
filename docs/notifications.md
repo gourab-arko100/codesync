@@ -1,0 +1,11 @@
+# Notifications
+
+The global bell and notification page read per-recipient records. Project membership, conversation authorization and task availability are checked again when opening an item. A stale notification exposes only its generic event label and timestamp. The badge counts unread and undismissed records. Categories and unread filters apply to paginated lists. Use checkboxes to dismiss several records together.
+
+PostgreSQL triggers generate notifications for committed direct messages, requests, accepted requests, replies, group mentions, task assignments, task comments and mentions, status changes, dependency completion, project membership and role changes, project archiving, ownership changes, snapshot restoration, and selected contribution events. Each event has a recipient and unique key. Existing project invitation links are untargeted. The owner receives a notification when an invite is redeemed. Account moderation events generate generic security notifications. Administrators publish announcements to the notification center and the reminder job fans out durable announcement alerts in batches.
+
+The browser subscribes at /notifications on the existing realtime host. The service authenticates the Clerk token and uses its subject as the recipient. It checks state every five seconds and pushes a revision and unread count. Clients refetch qualified records, reconnect with a fresh token after expiry and recover missed state from PostgreSQL. Multiple tabs become consistent on the next update or focus. No notification body or project name is sent over that socket.
+
+Settings cover categories, project muting, deadline lead time, and foreground desktop permission. Conversation mute also applies to new message alerts. Security updates bypass category mute. Quiet hours use UTC and suppress desktop alerts. Browser permission is requested only from the settings control. Desktop delivery requires a running tab and browser support. There is no background push, email or SMS.
+
+Deadline dates are interpreted as UTC calendar dates. Upcoming alerts are sent once per deadline, and overdue tasks receive one additional alert. The reminder job is documented in [operations](operations.md).

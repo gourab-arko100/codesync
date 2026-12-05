@@ -1,0 +1,7 @@
+# Faculty system
+
+Sign in, open **Classrooms**, and submit a faculty request with optional institutional details. A platform administrator opens **Administration → Faculty approval**, reviews the request and records an approval or rejection with a reason. Approved faculty can create classrooms. The same queue revokes access and lets administrators quarantine classrooms using metadata only. Approval is a CodeSync authorization decision. Institutional email does not verify identity.
+
+Platform roles, approved faculty capability, classroom membership and project membership are evaluated separately. Approved faculty can manage classrooms they own. Classroom students and assistants can participate in other classrooms independently. An administrator who neither owns nor belongs to a classroom cannot read its submissions or grades. Revocation ends classroom ownership privileges for that account immediately. The secured routes check current capability and membership on each request.
+
+The faculty dashboard lists active and archived classrooms. Open a classroom for enrollment management, assignments, submissions, outcomes, linked project progress and analytics. Analytics count current active student–assignment pairs. A team attempt covers only its captured roster. Each student's latest attempt determines received, late, missing and published coverage. Grade bands use each attempt's captured maximum, and the raw average across attempts can include different assignment maxima.

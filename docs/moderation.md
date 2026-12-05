@@ -1,0 +1,7 @@
+# Moderation
+
+Use the message report action, the project Report project link, or /report with an eligible profile or attachment. A report contains a category and optional explanation. Profile reports require a shared project or direct conversation. Attachment reports require access to the message conversation. The reporter and target form a uniqueness boundary. Reports are rate-limited, and reporter identity is withheld from the queue response and the reported party.
+
+Moderators can use the report queue to assign themselves, set priority, record a reason, and move a report through open, review, resolved or dismissed states. Viewing evidence requires a separate justified action. Private message evidence is limited to the selected message text excerpt captured at report time. Attachment evidence is filename metadata. No moderation route browses unreported messages or fetches arbitrary project source. Moderators can issue a warning or apply a 24-hour messaging restriction to an eligible reported subject. Separate escalation, requesting additional information and assignment to another moderator remain pending.
+
+Audit entries contain the actor, action, target, timestamp, outcome and reason. Report access and decisions are audited. Entry text must avoid private source, secrets and unrelated personal information. The moderation and platform audit records are separate from the ordinary project activity timeline.

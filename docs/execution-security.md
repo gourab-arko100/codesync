@@ -1,0 +1,5 @@
+# Execution security
+
+The app uses the existing opaque frame and worker boundary. CSP blocks network, external assets, embedded frames and form submission. Workers receive a narrowly selected snapshot, use fresh memory and scratch files, and omit application credentials and private database records. Project source is never sent to a compiler service. The parent ignores messages from unexpected frames and validates SQLite result shape.
+
+Source snapshots allow 40 files and 128 KiB. Stdin is bounded to 8 KiB plus the form limit. Console output is bounded to 200 messages and 32,000 characters, with per-message caps. SQLite results retain at most eight tables, 30 columns, 100 rows per table and 1,500 cells. Browser execution deadlines are 2, 5 or 15 seconds after startup, with a separate 60-second startup limit. JavaScript and Pyodide have no hard per-worker process memory limit; browser/device exhaustion remains possible. SQLite attempts a 32 MiB SQLite heap limit alongside application output limits. Browser workers reduce isolation risk but are not a substitute for patched browsers.

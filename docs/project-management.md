@@ -1,0 +1,15 @@
+# Project management
+
+Apply 0004_project_lifecycle before starting the updated services. It adds project language, status, tags, deadline, archive and updated timestamps; per-user favorites and last-opened times; profile metadata and cross-device editor settings. Existing file IDs, Yjs state, membership and message history are preserved. Older clients should be stopped before switching both services.
+
+The dashboard supports All, Owned, Shared, Recent, Favorites and Archived views. It filters saved project metadata and programming language on the server and paginates 36 results. Sorts include name, deadline and latest activity or file update. The grid and list show actual owners, member counts, roles and dates. Opening a workspace updates the current user's recent record, at most once per minute for that project.
+
+Starter templates create real text files in PostgreSQL and create explicit parent folders as needed. Blank starts with a README. Website, JavaScript, TypeScript and Python can run through the existing browser runtimes. C, C++, Java and PHP are editing only. ZIP project import remains available from the dashboard.
+
+Owners can edit metadata, archive, restore, duplicate or delete a project. Favorites are available to any current member and are private to that account. An archived project remains accessible to members for reading, exporting and conversation. Ordinary file, folder, Trash and task writes are blocked by server actions. Binary uploads and existing-project ZIP imports check archive status under the project lock. The realtime service treats archived subscriptions as read-only and declines archived collaboration writes. Restore the project before resuming editing.
+
+Only owners may duplicate. A duplicate begins in Planning with a new project ID, new file IDs, current saved text, active folders and private binary copies. It carries descriptive metadata and deadline. It does not copy invitations, members, Trash, project activity, tasks, preferences or messages. Binary copies use newly written private Blob objects instead of shared references. Copies are limited to 150 source files, 350 folders, 16 MiB of saved Yjs state and at most 12 MiB of binary bytes or the configured project limit, whichever is smaller. Partial external writes are reconciled if the database transaction fails. A live private store is required to verify binary duplication.
+
+Deleting requires typing the current project name and checks ownership on the server. Project files, team relationships and project chat are removed through foreign keys. It attempts to delete retired project blobs after commit. The existing storage sweeper can reconcile residual project and chat blobs. App account deletion was not added; a production account-deletion flow must handle ownership before deleting identities.
+
+The overview shows project metadata, team roles, saved file/folder counts, task counts and recent activity. It links to the workspace, project chat, team panel and owner settings. Team actions continue using the existing authorized operations. A new invitation can be copied from the workspace; raw previously issued tokens are not stored.

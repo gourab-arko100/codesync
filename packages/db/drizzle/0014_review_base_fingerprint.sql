@@ -1,0 +1,1 @@
+ALTER TABLE "review_files" ADD COLUMN "base_hash" text;

@@ -1,0 +1,2 @@
+CREATE INDEX "classroom_attempts_snapshot_index" ON "classroom_attempts" USING btree ("snapshot");--> statement-breakpoint
+CREATE INDEX "classroom_attempts_roster_index" ON "classroom_attempts" USING gin ("roster");

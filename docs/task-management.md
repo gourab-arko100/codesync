@@ -1,0 +1,11 @@
+# Project tasks
+
+Open Tasks from the project overview. The workspace task panel can open the same advanced board without disconnecting the existing Monaco editor. Kanban, List, Calendar and My Tasks show active tasks. Archive and Trash show recoverable tasks. The last non-Trash view is stored per member and project.
+
+Owners and editors can create and edit tasks, assign up to 20 active project members, and set priority, deadline, category and labels. Viewers can inspect tasks but cannot change them. Archived projects allow reads only. Task content and comments render as plain text. Drag a card onto another card to insert it before that card, or drop it onto a column to append. Status and Move up or Move down provide keyboard alternatives. The board applies moves immediately and restores the prior view if the server rejects the command. Committed updates trigger the authorized project events feed. A visible tab also refreshes periodically as a fallback.
+
+The task detail panel includes checklist items, subtasks, comments, activity, attachments and code references. A prerequisite must belong to the same project. Cycles are rejected and incomplete or deleted prerequisites block completion. There is no completion override. Reopening clears the current completion timestamp. The first completion timestamp and audit event stay intact. Archiving and Trash preserve associated records. Task deletion sends it to Trash, and there is no permanent task purge in this phase. Duplication carries content and checklist structure.
+
+Use the Monaco context menu to create a task linked to the selection, use Create task beside a source-located diagnostic in Problems, or create a task from an error in the execution console. Use the workspace board to share a task link into the existing project chat composer. Opening a task link checks current membership. Line numbers can shift as the file changes. Arbitrary runtime stack traces do not generate source-located diagnostics.
+
+Attachments use the private Blob store. Each task holds up to ten attachments, subject to the project and per-file storage limits. Acceptable types are PNG, JPEG, GIF, WebP, PDF, and UTF-8 text with a supported extension. Files are sent as downloads behind project authorization. Without Blob credentials, task features other than attachments still work.

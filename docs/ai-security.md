@@ -1,0 +1,9 @@
+# AI security and privacy
+
+All generation goes through an authenticated same-origin route. It validates request shape, checks current active account and project membership, and requires a digest from the reviewed outgoing payload. A second permission check precedes persistence. Quarantine denies project data. An account or project permission change can prevent persistence after the model has already received the reviewed content.
+
+Source code, file names, execution output and conversation text are treated as untrusted data separately from system instructions. Gemini receives no application tools, browser execution access, database privileges or credentials. Prompt injection defenses are instructions and capability isolation. Model responses can still be misleading. Structured output is validated before storage. Fenced code is inert until a user elects to copy or apply it.
+
+Likely environment files, credential filenames, private keys, connection URLs, token formats and password or secret assignments are excluded or redacted. Detection is heuristic. The user must review all outgoing values, including prior turns and written practice answers. Diagnostics and selections are included only after user action. Private project chat and direct messages are never queried for model context.
+
+Outgoing source context is discarded after the request. Stored prompts and responses can quote source. User controls can disable new conversation persistence or delete coding history, study sets and mock viva sessions. A clear operation cancels pending local writes so an in-flight generation cannot restore deleted history. Account deletion removes private AI records and preferences. Aggregate usage metadata retains internal identity for quota enforcement. There is no hidden reasoning storage, automatic sharing or AI attribution in contribution reports. Local deletion has no effect on external provider copies.
